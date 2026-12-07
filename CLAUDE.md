@@ -14,14 +14,14 @@ uv run python -c "from pdf_generator import generate_pdf; ..."  # test PDF gener
 
 Three files do all the work:
 
-**`app.py`** — FastAPI app with two routes. `GET /` serves the SPA. `POST /generate` receives a `DocumentRequest` JSON body and streams back a PDF. `pdf_generator` is imported inside the route to keep startup fast.
+**`app.py`** — FastAPI app. `POST /generate` receives a `DocumentRequest` JSON body and streams back a PDF. `pdf_generator` is imported inside the route to keep startup fast. `public/` is mounted at `/` (after API routes) so local dev serves `public/index.html` while Vercel serves it directly from its CDN.
 
 **`pdf_generator.py`** — All PDF layout logic using ReportLab's low-level canvas API (not Platypus). The pipeline is:
 1. `extract_word_spans(html)` — walks the BeautifulSoup tree to produce `list[tuple[word, is_bold, is_italic]]`, preserving inline formatting from Quill's HTML output.
 2. `generate_pdf(req)` — paginates the word spans greedily. On each iteration it calls `get_page_config(page_num)` to get the correct `(top_margin, left_margin, max_lines)` for that page type, then fills lines up to that limit.
 3. `draw_page(...)` — draws one page: the lawyer/INPREABOGADO block (page 1 only), line numbers on both sides, justified text via `_draw_line`, and the page folio at the bottom.
 
-**`static/index.html`** — Self-contained SPA (no build step). Quill.js loaded from CDN. On every `text-change` or form `input` event the full draft is serialised to `localStorage` under key `oficio_draft` with a timestamp; on load it is restored if under 24 h old. The "Generar PDF" button POSTs JSON to `/generate` and triggers a blob download.
+**`public/index.html`** — Self-contained SPA (no build step). Quill.js loaded from CDN. On every `text-change` or form `input` event the full draft is serialised to `localStorage` under key `oficio_draft` with a timestamp; on load it is restored if under 24 h old. The "Generar PDF" button POSTs JSON to `/generate` and triggers a blob download.
 
 ## Page format constants
 

@@ -1,11 +1,11 @@
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 import io
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 class DocumentRequest(BaseModel):
@@ -19,11 +19,6 @@ class DocumentRequest(BaseModel):
     show_page_numbers: bool = True
 
 
-@app.get("/")
-def index():
-    return FileResponse("static/index.html")
-
-
 @app.post("/generate")
 def generate(req: DocumentRequest):
     from pdf_generator import generate_pdf
@@ -33,3 +28,8 @@ def generate(req: DocumentRequest):
         media_type="application/pdf",
         headers={"Content-Disposition": "attachment; filename=documento_legal.pdf"},
     )
+
+
+PUBLIC_DIR = Path(__file__).resolve().parent / "public"
+if PUBLIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="public")
