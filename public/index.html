@@ -205,7 +205,7 @@
 
   <div style="display:flex; flex-direction:column; gap:8px; padding:4px 0;">
     <label style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; font-size:13px; color:#ccc;">
-      <input type="checkbox" id="show_line_numbers" checked style="width:15px;height:15px;accent-color:#4a90e2;" />
+      <input type="checkbox" id="show_line_numbers" style="width:15px;height:15px;accent-color:#4a90e2;" />
       Numeración de líneas
     </label>
     <label style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; font-size:13px; color:#ccc;">
@@ -273,7 +273,7 @@
     if (Date.now() - draft.ts > TTL_MS) { localStorage.removeItem(STORAGE_KEY); return; }
     quill.root.innerHTML = draft.content;
     FIELD_IDS.forEach(id => { document.getElementById(id).value = draft.fields[id] || ''; });
-    document.getElementById('show_line_numbers').checked = draft.show_line_numbers ?? true;
+    document.getElementById('show_line_numbers').checked = draft.show_line_numbers ?? false;
     document.getElementById('show_page_numbers').checked = draft.show_page_numbers ?? true;
   }
 

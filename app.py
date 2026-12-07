@@ -15,7 +15,7 @@ class DocumentRequest(BaseModel):
     title: str
     city: str
     date: str
-    show_line_numbers: bool = True
+    show_line_numbers: bool = False
     show_page_numbers: bool = True
 
 
