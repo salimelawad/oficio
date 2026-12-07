@@ -491,13 +491,22 @@
       height: 54px;
       min-height: 54px;
       padding: 0 24px;
-      background: rgba(251, 249, 245, 0.85);
-      backdrop-filter: blur(8px);
+      background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-shrink: 0;
+    }
+
+    #toolbar-bar {
+      background: #FCFBF9;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 28px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .topbar-left {
@@ -638,11 +647,9 @@
 
     #editor-container {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 28px 28px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 28px 28px 48px;
     }
 
     #editor-container::-webkit-scrollbar { width: 8px; }
@@ -651,29 +658,27 @@
     #paper-sheet {
       width: 100%;
       max-width: 780px;
-      min-height: calc(100vh - 140px);
+      margin: 0 auto;
+      min-height: calc(100vh - 180px);
+      height: auto;
       background: var(--bg-paper);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-paper);
-      display: flex;
-      flex-direction: column;
+      overflow: hidden;
     }
 
-    /* Sticky Quill Toolbar integrated into paper top */
+    /* Quill Toolbar pinned cleanly inside #toolbar-bar */
     .ql-toolbar.ql-snow {
+      width: 100%;
+      max-width: 780px;
       border: none;
-      border-bottom: 1px solid var(--border);
-      border-radius: var(--radius-md) var(--radius-md) 0 0;
-      background: #FCFBF9;
-      padding: 9px 20px;
+      background: transparent;
+      padding: 2px 0;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 4px;
-      position: sticky;
-      top: 0;
-      z-index: 5;
     }
 
     .ql-snow .ql-stroke { stroke: var(--ink-secondary); }
@@ -758,13 +763,15 @@
     /* Quill Editor Area */
     .ql-container.ql-snow {
       border: none;
-      flex: 1;
+      height: auto;
       font-family: "Times New Roman", Times, serif;
       font-size: 16px;
       color: #16181D;
     }
 
     .ql-editor {
+      height: auto;
+      overflow-y: visible;
       min-height: 520px;
       line-height: 1.72;
       padding: 28px 56px 64px;
@@ -786,7 +793,7 @@
       font-size: 11.5px;
       color: var(--ink-muted);
       text-align: center;
-      margin-top: 16px;
+      margin: 16px auto 0;
       max-width: 680px;
     }
 
@@ -817,6 +824,7 @@
       #btn-close-sidebar { display: grid; }
       .save-pill { display: none; }
       #topbar { padding: 0 14px; }
+      #toolbar-bar { padding: 6px 14px; }
       #editor-container { padding: 14px 12px 28px; }
       #sheet-header-preview {
         padding: 18px 20px 14px;
@@ -1009,23 +1017,25 @@
     </div>
   </header>
 
+  <div id="toolbar-bar">
+    <div id="editor-toolbar">
+      <span class="ql-formats">
+        <button class="ql-bold" title="Negrita (Ctrl+B)"></button>
+        <button class="ql-italic" title="Cursiva (Ctrl+I)"></button>
+        <button class="ql-underline" title="Subrayado (Ctrl+U)"></button>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-list" value="ordered" title="Lista numerada"></button>
+        <button class="ql-list" value="bullet" title="Lista con viñetas"></button>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-clean" title="Quitar formato"></button>
+      </span>
+    </div>
+  </div>
+
   <div id="editor-container">
     <div id="paper-sheet">
-      <div id="editor-toolbar">
-        <span class="ql-formats">
-          <button class="ql-bold" title="Negrita (Ctrl+B)"></button>
-          <button class="ql-italic" title="Cursiva (Ctrl+I)"></button>
-          <button class="ql-underline" title="Subrayado (Ctrl+U)"></button>
-        </span>
-        <span class="ql-formats">
-          <button class="ql-list" value="ordered" title="Lista numerada"></button>
-          <button class="ql-list" value="bullet" title="Lista con viñetas"></button>
-        </span>
-        <span class="ql-formats">
-          <button class="ql-clean" title="Quitar formato"></button>
-        </span>
-      </div>
-
       <div id="sheet-header-preview" aria-hidden="true">
         <div class="visado-preview">
           <div class="visado-line"></div>
