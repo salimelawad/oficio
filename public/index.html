@@ -1,9 +1,84 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-VE">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oficio — Redactor de Documentos Legales</title>
+  <title>Oficio — Generador de Papel Oficio Legal Venezuela (PDF 30 y 34 líneas)</title>
+  <meta name="description" content="Redacta y descarga documentos legales venezolanos en formato Papel Oficio / Papel Sellado (330 × 216 mm) en PDF: 30 líneas en anverso, 34 líneas en reverso, márgenes de la Ley de Timbres Fiscales, visado I.P.S.A. y foliado automático. Gratis y sin registro." />
+  <meta name="keywords" content="papel oficio venezuela, papel sellado venezuela, formato legal venezuela pdf, 30 lineas anverso 34 lineas reverso, visado inpreabogado ipsa, ley de timbres fiscales, generador documento legal notaria registro venezuela" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:site_name" content="Oficio" />
+  <meta property="og:title" content="Oficio — Generador de Documentos Legales en Papel Oficio (Venezuela)" />
+  <meta property="og:description" content="Crea documentos legales en formato Papel Sellado / Oficio (30 líneas anverso, 34 líneas reverso) con márgenes oficiales, visado I.P.S.A. y exportación directa a PDF." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Oficio — Generador de Papel Oficio Legal (Venezuela)" />
+  <meta name="twitter:description" content="Redactor gratuito de documentos legales venezolanos en PDF con 30 y 34 líneas, márgenes según la Ley de Timbres Fiscales y bloque de visado I.P.S.A." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Oficio — Redactor de Documentos Legales Venezuela",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-VE",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Herramienta gratuita en línea para redactar y exportar documentos legales en Venezuela en formato Papel Oficio / Papel Sellado (330 × 216 mm) con 30 líneas en anverso, 34 líneas en reverso, texto justificado en Times New Roman 12 pt y bloque de visado I.P.S.A.",
+        "featureList": [
+          "Formato Papel Oficio 330 × 216 mm listo para notarías y registros",
+          "Paginación automática: 30 líneas en anverso (páginas impares) y 34 líneas en reverso (páginas pares)",
+          "Márgenes diferenciados según la Ley de Timbres Fiscales (Gaceta Oficial N° 6)",
+          "Bloque de visado de abogado e I.P.S.A. en la primera página",
+          "Foliado en números y letras y numeración opcional de líneas",
+          "Guardado local del borrador en el navegador sin almacenamiento en servidor"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuántas líneas debe tener un documento en papel oficio en Venezuela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Según el formato oficial venezolano (Ley de Timbres Fiscales, Cap. II, Art. 31), el anverso o páginas impares debe contener hasta 30 líneas y el reverso o páginas pares hasta 34 líneas, con un máximo de 16 palabras por línea."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuáles son los márgenes del papel sellado en anverso y reverso?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En hojas de 330 × 216 mm, el anverso (páginas impares) utiliza margen superior de 5,5 cm, inferior de 1,5 cm, izquierdo de 3,0 cm y derecho de 2,0 cm. El reverso (páginas pares) usa margen superior de 2,5 cm, inferior de 1,5 cm, izquierdo de 2,0 cm y derecho de 3,0 cm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se almacenan mis documentos legales en algún servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tu borrador se guarda únicamente de forma local en tu navegador por 24 horas y el PDF se genera en memoria al momento de la descarga sin guardar copias en base de datos ni disco."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -794,6 +869,63 @@
       margin: 16px auto 0;
     }
 
+    .legal-guide {
+      margin: 10px auto 0;
+      max-width: 720px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .legal-guide summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .legal-guide summary::-webkit-details-marker { display: none; }
+    .legal-guide summary svg { transition: transform 0.18s; }
+    .legal-guide[open] summary svg { transform: rotate(180deg); }
+
+    .legal-guide summary:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .legal-guide-body {
+      margin-top: 10px;
+      padding: 18px 22px;
+      text-align: left;
+      background: rgba(251, 249, 245, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: grid;
+      gap: 12px;
+    }
+
+    .legal-guide-body h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .legal-guide-body h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
     /* ── Mobile Drawer Overlay ──────────────────────────────────────────────── */
 
     #backdrop {
@@ -853,7 +985,7 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">Oficio</div>
+        <h1 class="brand-title">Oficio</h1>
         <div class="brand-sub">Papel Legal · Venezuela</div>
       </div>
     </div>
@@ -1052,6 +1184,32 @@
 
     <div id="note">
       El PDF aplicará automáticamente los márgenes de papel oficio (anverso y reverso), texto justificado a Times New Roman 12 pt y tope de 16 palabras por línea.
+    </div>
+
+    <div class="legal-guide-wrap">
+      <details class="legal-guide">
+        <summary>
+          <span>Guía del formato legal venezolano (Papel Oficio / Papel Sellado)</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </summary>
+        <div class="legal-guide-body">
+          <h2>Formato oficial para notarías y registros en Venezuela</h2>
+          <div>
+            <h3>Medidas y líneas por página</h3>
+            <p>El documento se genera en <strong>Papel Oficio (330 × 216 mm)</strong> con fuente <strong>Times New Roman 12 pt</strong> justificada y límite de 16 palabras por renglón: <strong>30 líneas en el anverso</strong> (páginas impares, margen superior 5,5 cm, izquierdo 3,0 cm, derecho 2,0 cm) y <strong>34 líneas en el reverso</strong> (páginas pares, margen superior 2,5 cm, izquierdo 2,0 cm, derecho 3,0 cm).</p>
+          </div>
+          <div>
+            <h3>Visado I.P.S.A. y fundamento legal</h3>
+            <p>Incluye el bloque de visado del abogado en la esquina superior izquierda de la primera página y foliado automático en números y letras, conforme a la <strong>Ley de Timbres Fiscales</strong> (Gaceta Oficial N° 6 del 18/11/2014, Cap. II, Art. 31, Parágrafo Primero) y la normativa de Registros y Notarías.</p>
+          </div>
+          <div>
+            <h3>Privacidad del borrador</h3>
+            <p>Tus escritos se conservan únicamente en el almacenamiento local de tu navegador durante 24 horas y el PDF se construye en memoria sin guardar copias en servidores.</p>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </main>
@@ -1288,5 +1446,9 @@
     }
   }
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
